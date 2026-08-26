@@ -44,6 +44,7 @@ describe("getAtlasPromptSource routes each model family to its dedicated variant
   test("GLM models route to glm", () => {
     expect(getAtlasPromptSource("zai-coding-plan/glm-5.1")).toBe("glm")
     expect(getAtlasPromptSource("zai/glm-5.2")).toBe("glm")
+    expect(getAtlasPromptSource("zai/glm-5.3")).toBe("glm")
   })
 
   test("undefined model falls through to default", () => {
