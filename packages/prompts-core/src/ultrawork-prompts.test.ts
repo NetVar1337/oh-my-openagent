@@ -17,4 +17,12 @@ describe("ultrawork prompt variants", () => {
     expect(codexVariant.filePath).toBe(codexPromptPath)
     expect(codexVariant.content).toBe(readFileSync(codexPromptPath, "utf8"))
   })
+
+  test("#given GLM ultrawork prompt #when loaded #then it uses the compact tight-execution contract", () => {
+    const glmPrompt = ultraworkPromptVariants.glm.content
+
+    expect(glmPrompt).toContain("## TIGHT EXECUTION")
+    expect(glmPrompt).toContain("Completion: at most four bullets: result, changed paths, verification, blocker.")
+    expect(glmPrompt).not.toContain("ULTRAWORK MODE ENABLED!")
+  })
 })
