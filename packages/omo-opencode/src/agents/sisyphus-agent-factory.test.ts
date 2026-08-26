@@ -119,15 +119,11 @@ describe("createSisyphusAgent", () => {
   });
 
   describe("#given a GLM Sisyphus model", () => {
-    test("#when creating the agent #then uses the GLM-native prompt with bare config", () => {
-      // given
-      const model = "zai/glm-5.2";
+    test("#when creating the agent #then GLM 5.3 uses the tight native prompt with bare config", () => {
+      const agent = createSisyphusAgent("zai/glm-5.3");
 
-      // when
-      const agent = createSisyphusAgent(model);
-
-      // then - glm routes to its own variant, not the default prompt
-      expect(agent.prompt).not.toBe(createSisyphusAgent("anthropic/claude-sonnet-4-6").prompt);
+      expect(agent.prompt).toContain("<glm_tight_execution>");
+      expect(agent.prompt).not.toContain("Say one concise intent line before non-trivial action");
       expect(agent.thinking).toBeUndefined();
       expect(agent.reasoningEffort).toBeUndefined();
     });
